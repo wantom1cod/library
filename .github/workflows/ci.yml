@@ -47,7 +47,7 @@ jobs:
 
       - run: bin/rails db:prepare test
       - run: bin/rails zeitwerk:check
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: coverage-${{ matrix.database }}
           path: coverage/
