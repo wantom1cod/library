@@ -35,12 +35,16 @@ jobs:
           --health-interval 10s --health-timeout 5s --health-retries 5
     env:
       RAILS_ENV: test
-      DATABASE_URL: ${{ matrix.database == 'postgres' && 'postgresql://postgres:postgres@localhost:5432/library_test' || '' }}
     steps:
       - uses: actions/checkout@v6
       - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
+
+      - name: Configure PostgreSQL
+        if: matrix.database == 'postgres'
+        run: echo "DATABASE_URL=postgresql://postgres:postgres@localhost:5432/library_test" >> "$GITHUB_ENV"
+
       - run: bin/rails db:prepare test
       - run: bin/rails zeitwerk:check
       - uses: actions/upload-artifact@v4
