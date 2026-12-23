@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Free Render services have no pre-deploy command or interactive shell.
+bundle exec rails db:prepare
+bundle exec rails db:seed
+exec bundle exec puma -C config/puma.rb

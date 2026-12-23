@@ -1,0 +1,36 @@
+ru:
+  activerecord:
+    models:
+      user: Пользователь
+      author: Автор
+      category: Категория
+      book: Книга
+      loan: Выдача
+    attributes:
+      user:
+        name: Имя
+        email: Почта
+        password: Пароль
+        password_confirmation: Подтверждение пароля
+        role: Роль
+      author:
+        name: Имя
+        biography: Биография
+      category:
+        name: Название
+        description: Описание
+      book:
+        title: Название
+        isbn: ISBN
+        description: Описание
+        author: Автор
+        category: Категория
+        published_year: Год издания
+        copies_count: Количество экземпляров
+      loan:
+        book: Книга
+        book_id: Книга
+        user: Читатель
+        borrowed_on: Дата выдачи
+        due_on: Срок возврата
+        returned_on: Дата возврата

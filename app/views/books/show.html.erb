@@ -1,0 +1,25 @@
+<%= link_to "← В каталог", books_path, class: "back-link" %>
+<article class="panel">
+  <p class="eyebrow"><%= @book.category.name %></p>
+  <h1><%= @book.title %></h1>
+  <p class="subtitle"><%= @book.author.name %> · <%= @book.published_year %></p>
+  <%= simple_format(@book.description) %>
+  <dl>
+    <dt>ISBN-13</dt><dd><%= @book.isbn %></dd>
+    <dt>Доступно экземпляров</dt><dd><%= @book.available_copies %> из <%= @book.copies_count %></dd>
+    <dt>Срок чтения</dt><dd>14 дней</dd>
+  </dl>
+  <% if @active_loan %>
+    <p class="flash notice">Эта книга у вас до <%= l(@active_loan.due_on) %>.</p>
+    <%= link_to "Перейти к моим книгам", loans_path, class: "button" %>
+  <% elsif !current_user %>
+    <%= link_to "Войти, чтобы взять книгу", new_session_path, class: "button" %>
+  <% elsif @book.available_copies.positive? %>
+    <%= button_to "Взять на 14 дней", book_loans_path(@book) %>
+  <% else %>
+    <p class="flash alert">Все экземпляры сейчас у читателей.</p>
+  <% end %>
+  <hr>
+  <h2>Об авторе</h2>
+  <%= simple_format(@book.author.biography) %>
+</article>

@@ -1,0 +1,29 @@
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Книга</th><% if admin %><th>Читатель</th><% end %><th>Выдана</th><th>Вернуть до</th><th>Статус</th><th>Действие</th></tr></thead>
+    <tbody>
+      <% loans.each do |loan| %>
+        <tr>
+          <td><%= link_to loan.book.title, book_path(loan.book) %></td>
+          <% if admin %><td><%= loan.user.name %><br><span class="muted"><%= loan.user.email %></span></td><% end %>
+          <td><%= l(loan.borrowed_on) %></td><td><%= l(loan.due_on) %></td>
+          <td>
+            <% if loan.returned_on %>
+              <span class="badge">Возвращена <%= l(loan.returned_on) %></span>
+            <% elsif loan.overdue? %>
+              <span class="badge danger">Просрочена</span>
+            <% else %>
+              <span class="badge">На руках</span>
+            <% end %>
+          </td>
+          <td>
+            <% unless loan.returned_on %>
+              <%= button_to "Вернуть", admin ? return_book_admin_loan_path(loan) : return_book_loan_path(loan), method: :patch, class: "button secondary small" %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<% if loans.empty? %><p class="panel">Здесь пока нет выдач.</p><% end %>

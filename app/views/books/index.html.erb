@@ -1,0 +1,36 @@
+<section class="hero">
+  <p class="eyebrow">ВАША СЛЕДУЮЩАЯ ИСТОРИЯ</p>
+  <h1>Мир начинается<br>с хорошей книги.</h1>
+  <p>Выбирайте, читайте, возвращайтесь за новой историей.<br>Книги выдаются на 14 дней.</p>
+</section>
+<%= form_with url: books_path, method: :get, class: "filters" do |form| %>
+  <div>
+    <%= form.label :q, "Название книги" %>
+    <%= form.search_field :q, value: @query, maxlength: 100, placeholder: "Что хотите почитать?" %>
+  </div>
+  <div>
+    <%= form.label :category_id, "Категория" %>
+    <%= form.select :category_id, options_from_collection_for_select(@categories, :id, :name, params[:category_id]), include_blank: "Все категории" %>
+  </div>
+  <%= form.submit "Найти" %>
+  <%= link_to "Сбросить", books_path %>
+<% end %>
+<div class="section-heading"><h2>Каталог библиотеки</h2><span class="muted">Страница <%= @page %></span></div>
+<div class="book-grid">
+  <% @books.each do |book| %>
+    <article class="book-card">
+      <div class="book-spine"><span><%= book.category.name %></span><strong><%= book.title %></strong></div>
+      <div class="card-body">
+        <p class="muted"><%= book.author.name %> · <%= book.published_year %></p>
+        <h3><%= link_to book.title, book_path(book) %></h3>
+        <p><%= truncate(book.description, length: 110) %></p>
+        <%= link_to "О книге →", book_path(book), class: "text-link" %>
+      </div>
+    </article>
+  <% end %>
+</div>
+<% if @books.empty? %><p class="panel">Книг не найдено. Попробуйте другое название или категорию.</p><% end %>
+<nav class="pagination" aria-label="Страницы каталога">
+  <% if @page > 1 %><%= link_to "← Назад", books_path(q: @query, category_id: params[:category_id], page: @page - 1) %><% end %>
+  <% if @has_next %><%= link_to "Далее →", books_path(q: @query, category_id: params[:category_id], page: @page + 1) %><% end %>
+</nav>

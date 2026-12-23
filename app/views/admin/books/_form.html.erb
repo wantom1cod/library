@@ -1,0 +1,13 @@
+<%= render "shared/errors", record: book %>
+<%= form_with model: [:admin, book] do |form| %>
+  <%= form.label :title, "Название" %><%= form.text_field :title, required: true, maxlength: 200 %>
+  <%= form.label :author_id, "Автор" %><%= form.collection_select :author_id, Author.order(:name), :id, :name, { prompt: "Выберите автора" }, required: true %>
+  <%= form.label :category_id, "Категория" %><%= form.collection_select :category_id, Category.order(:name), :id, :name, { prompt: "Выберите категорию" }, required: true %>
+  <p class="muted">Нужного автора или категории нет? Сначала добавьте их через меню управления.</p>
+  <%= form.label :isbn, "ISBN-13" %><%= form.text_field :isbn, required: true, placeholder: "9780140449136" %>
+  <%= form.label :published_year, "Год издания" %><%= form.number_field :published_year, required: true, min: 1, max: Date.current.year %>
+  <%= form.label :copies_count, "Количество экземпляров" %><%= form.number_field :copies_count, required: true, min: 1, max: 1000 %>
+  <%= form.label :description, "Описание" %><%= form.text_area :description, required: true, maxlength: 5000, rows: 5 %>
+  <%= form.submit "Сохранить книгу" %>
+  <%= link_to "Отмена", admin_books_path %>
+<% end %>

@@ -1,0 +1,19 @@
+
+hobbit:
+  title: Хоббит
+  title_normalized: хоббит
+  isbn: "9780547928227"
+  description: Путешествие Бильбо в компании гномов.
+  published_year: 1937
+  copies_count: 1
+  author: tolkien
+  category: fantasy
+orwell:
+  title: "1984"
+  title_normalized: "1984"
+  isbn: "9780451524935"
+  description: Роман о свободе мысли и памяти.
+  published_year: 1949
+  copies_count: 3
+  author: orwell
+  category: fiction

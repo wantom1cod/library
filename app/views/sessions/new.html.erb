@@ -1,0 +1,12 @@
+<section class="panel narrow">
+  <p class="eyebrow">РАДЫ ВАС ВИДЕТЬ</p>
+  <h1>Вход в библиотеку</h1>
+  <%= form_with url: session_path do |form| %>
+    <%= form.label :email, "Электронная почта" %>
+    <%= form.email_field :email, value: params[:email], required: true, autocomplete: "email" %>
+    <%= form.label :password, "Пароль" %>
+    <%= form.password_field :password, required: true, autocomplete: "current-password" %>
+    <%= form.submit "Войти" %>
+  <% end %>
+  <p>Первый раз здесь? <%= link_to "Зарегистрироваться", new_registration_path %></p>
+</section>

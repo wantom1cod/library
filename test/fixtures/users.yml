@@ -1,0 +1,15 @@
+reader:
+  name: Читатель
+  email: reader@example.com
+  password_digest: <%= BCrypt::Password.create("TestPassword123!", cost: BCrypt::Engine::MIN_COST) %>
+  role: 0
+other:
+  name: Другой читатель
+  email: other@example.com
+  password_digest: <%= BCrypt::Password.create("TestPassword123!", cost: BCrypt::Engine::MIN_COST) %>
+  role: 0
+admin:
+  name: Библиотекарь
+  email: admin@example.com
+  password_digest: <%= BCrypt::Password.create("TestPassword123!", cost: BCrypt::Engine::MIN_COST) %>
+  role: 1

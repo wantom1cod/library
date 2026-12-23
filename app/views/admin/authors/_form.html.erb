@@ -1,0 +1,7 @@
+<%= render "shared/errors", record: author %>
+<%= form_with model: [:admin, author] do |form| %>
+  <%= form.label :name, "Имя автора" %><%= form.text_field :name, required: true, maxlength: 120 %>
+  <%= form.label :biography, "Биография" %><%= form.text_area :biography, required: true, maxlength: 5000, rows: 6 %>
+  <%= form.submit "Сохранить автора" %>
+  <%= link_to "Отмена", admin_authors_path %>
+<% end %>

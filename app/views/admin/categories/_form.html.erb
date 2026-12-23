@@ -1,0 +1,7 @@
+<%= render "shared/errors", record: category %>
+<%= form_with model: [:admin, category] do |form| %>
+  <%= form.label :name, "Название" %><%= form.text_field :name, required: true, maxlength: 80 %>
+  <%= form.label :description, "Описание" %><%= form.text_area :description, required: true, maxlength: 2000, rows: 5 %>
+  <%= form.submit "Сохранить категорию" %>
+  <%= link_to "Отмена", admin_categories_path %>
+<% end %>

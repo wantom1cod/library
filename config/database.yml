@@ -1,0 +1,28 @@
+<% if ENV["DATABASE_URL"].present? %>
+default: &default
+  adapter: postgresql
+  url: <%= ENV["DATABASE_URL"] %>
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 3) %>
+<% else %>
+default: &default
+  adapter: sqlite3
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 3) %>
+  timeout: 5000
+<% end %>
+
+development:
+  <<: *default
+  <% unless ENV["DATABASE_URL"].present? %>
+  database: storage/development.sqlite3
+  <% end %>
+
+test:
+  <<: *default
+  <% unless ENV["DATABASE_URL"].present? %>
+  database: storage/test.sqlite3
+  <% end %>
+
+production:
+  adapter: postgresql
+  url: <%= ENV["DATABASE_URL"] %>
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 3) %>

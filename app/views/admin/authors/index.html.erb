@@ -1,0 +1,12 @@
+<div class="section-heading"><h1>Авторы</h1><%= link_to "Добавить автора", new_admin_author_path, class: "button" %></div>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Имя</th><th>Биография</th><th>Действия</th></tr></thead>
+    <tbody>
+      <% @authors.each do |author| %>
+        <tr><td><%= author.name %></td><td><%= truncate(author.biography, length: 160) %></td>
+          <td class="actions"><%= link_to "Изменить", edit_admin_author_path(author) %><%= button_to "Удалить", admin_author_path(author), method: :delete, class: "button danger small" %></td></tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

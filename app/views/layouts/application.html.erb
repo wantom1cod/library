@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <title><%= content_for(:title) || "Книжная полка — библиотека" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <%= link_to "Книжная полка", root_path, class: "brand" %>
+        <nav aria-label="Основная навигация">
+          <%= link_to "Каталог", books_path %>
+          <% if current_user %>
+            <%= link_to "Мои книги", loans_path %>
+            <% if current_user.admin? %><%= link_to "Управление", admin_root_path %><% end %>
+            <span class="muted"><%= current_user.name %></span>
+            <%= button_to "Выйти", session_path, method: :delete, class: "button secondary small" %>
+          <% else %>
+            <%= link_to "Войти", new_session_path %>
+            <%= link_to "Регистрация", new_registration_path, class: "button small" %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <% flash.each do |type, message| %>
+        <div class="flash <%= type %>" role="<%= type == "alert" ? "alert" : "status" %>"><%= message %></div>
+      <% end %>
+      <% if controller_path.start_with?("admin/") && current_user&.admin? %>
+        <nav class="admin-nav" aria-label="Управление библиотекой">
+          <%= link_to "Книги", admin_books_path %>
+          <%= link_to "Авторы", admin_authors_path %>
+          <%= link_to "Категории", admin_categories_path %>
+          <%= link_to "Все выдачи", admin_loans_path %>
+        </nav>
+      <% end %>
+      <%= yield %>
+    </main>
+    <footer class="container">Учебная библиотека · Ruby on Rails · Хорошие книги всегда рядом</footer>
+  </body>
+</html>

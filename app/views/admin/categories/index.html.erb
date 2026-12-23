@@ -1,0 +1,12 @@
+<div class="section-heading"><h1>Категории</h1><%= link_to "Добавить категорию", new_admin_category_path, class: "button" %></div>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Название</th><th>Описание</th><th>Действия</th></tr></thead>
+    <tbody>
+      <% @categories.each do |category| %>
+        <tr><td><%= category.name %></td><td><%= truncate(category.description, length: 160) %></td>
+          <td class="actions"><%= link_to "Изменить", edit_admin_category_path(category) %><%= button_to "Удалить", admin_category_path(category), method: :delete, class: "button danger small" %></td></tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
